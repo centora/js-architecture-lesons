@@ -7,14 +7,17 @@ import Footer from '../Footer/Footer';
 
 import './TodoApp.css';
 import { ACTIVE, COMPLETED, ALL } from '../../constants';
-import LoadedTodos from '../LoadedTodos/LoadedTodos';
-import TodoStudy from '../TodoStudy/TodoStudy';
+// import LoadedTodos from '../LoadedTodos/LoadedTodos';
+// import TodoStudy from '../TodoStudy/TodoStudy';
+import { useLocalStorage } from '../../hooks/useLocalStorage';
+import { useWindowSize } from '../../hooks/useWindowSize';
 
 type IFilter = ALL | ACTIVE | COMPLETED;
 
 const TodoApp = () => {
-    const [todos, setTodos] = useState<ITodo[]>([]);
-    const [filter, setFilter] = useState<IFilter>(ALL)
+    const [todos, setTodos] = useLocalStorage('todos', [] );
+    const [filter, setFilter] = useState<IFilter>(ALL);
+    const {width, height} = useWindowSize();
 
     const onAddTodo = (text: string) => {
         const newTodo: ITodo = {
@@ -63,13 +66,14 @@ const TodoApp = () => {
 
     return (
         <>
-        <br />
+        {/* <br />
         <br />
         <TodoStudy />
         <br />
         <br />
-            <hr />
+            <hr /> */}
             <h2>Todo List</h2>
+            <div><strong>Width: {width}, Height: {height}</strong></div>
             <TodoForm onAddTodo={onAddTodo} />
             <hr />
             <TodoList 
@@ -82,7 +86,7 @@ const TodoApp = () => {
                 onFilter={onFilter}
                 activeFilter={filter}
             />
-            <LoadedTodos/>
+            {/* <LoadedTodos/> */}
         </>
     )
 }
