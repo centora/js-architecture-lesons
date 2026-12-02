@@ -7,7 +7,7 @@ import Footer from '../Footer/Footer';
 
 import './TodoApp.css';
 import { ACTIVE, COMPLETED, ALL } from '../../constants';
-// import LoadedTodos from '../LoadedTodos/LoadedTodos';
+import LoadedTodos from '../LoadedTodos/LoadedTodos';
 // import TodoStudy from '../TodoStudy/TodoStudy';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 import { useWindowSize } from '../../hooks/useWindowSize';
@@ -86,7 +86,7 @@ const TodoApp = () => {
                 onFilter={onFilter}
                 activeFilter={filter}
             />
-            {/* <LoadedTodos/> */}
+            <LoadedTodos/>
         </>
     )
 }
