@@ -5,6 +5,8 @@ import TodoForm from '../TodoForm/TododForm';
 import TodoList from '../TodoList/TodoList';
 import Footer from '../Footer/Footer';
 
+import { useTheme } from '../../themeContext';
+
 import './TodoApp.css';
 import { ACTIVE, COMPLETED, ALL } from '../../constants';
 import LoadedTodos from '../LoadedTodos/LoadedTodos';
@@ -21,6 +23,7 @@ const TodoApp = () => {
     const {width, height} = useWindowSize();
     const [searchTerm, setSearchTerm] = useState<string>('');
     const debouncedSearchTerm = useDebounce(searchTerm, 700);
+    const {theme} = useTheme();
 
 
     const onAddTodo = (text: string) => {
@@ -78,7 +81,7 @@ const TodoApp = () => {
     }
     return (
         <>
-            <h2>Todo List</h2>
+            <h2>Todo List {theme}</h2>
 
             <div><strong>Width: {width}, Height: {height}</strong></div>
             <TodoForm onAddTodo={onAddTodo} />
