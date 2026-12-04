@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ChangeEvent } from 'react';
 import type { ITodo } from '../TodoItem/ITodoItem';
 
 import TodoForm from '../TodoForm/TododForm';
@@ -11,6 +11,7 @@ import LoadedTodos from '../LoadedTodos/LoadedTodos';
 // import TodoStudy from '../TodoStudy/TodoStudy';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 import { useWindowSize } from '../../hooks/useWindowSize';
+import { useDebounce } from '../../hooks/useDebounce';
 
 type IFilter = ALL | ACTIVE | COMPLETED;
 
@@ -18,6 +19,9 @@ const TodoApp = () => {
     const [todos, setTodos] = useLocalStorage('todos', [] );
     const [filter, setFilter] = useState<IFilter>(ALL);
     const {width, height} = useWindowSize();
+    const [searchTerm, setSearchTerm] = useState<string>('');
+    const debouncedSearchTerm = useDebounce(searchTerm, 700);
+
 
     const onAddTodo = (text: string) => {
         const newTodo: ITodo = {
@@ -54,6 +58,7 @@ const TodoApp = () => {
         setFilter(filter);
     }
 
+
     let filteredTodos = todos;
 
     if(filter === ACTIVE) {
@@ -64,17 +69,28 @@ const TodoApp = () => {
         filteredTodos = todos.filter(todo => todo.completed);
     }
 
+    if(debouncedSearchTerm) {
+        filteredTodos = filteredTodos.filter(todo => todo.text.toLowerCase().includes(debouncedSearchTerm.toLowerCase()))
+    }
+
+    const changeSearchTerm = (e: ChangeEvent<HTMLInputElement>) => {
+        setSearchTerm(e.target.value);
+    }
     return (
         <>
-        {/* <br />
-        <br />
-        <TodoStudy />
-        <br />
-        <br />
-            <hr /> */}
             <h2>Todo List</h2>
+
             <div><strong>Width: {width}, Height: {height}</strong></div>
             <TodoForm onAddTodo={onAddTodo} />
+            <div>
+                <input 
+                    value={searchTerm}
+                    placeholder="Search todos ..." 
+                    onChange={changeSearchTerm}
+                     />
+                <div>Immediate: {searchTerm}</div>
+                <div>Debounced: {debouncedSearchTerm}</div>
+            </div>
             <hr />
             <TodoList 
                 todos={filteredTodos} 
@@ -86,7 +102,8 @@ const TodoApp = () => {
                 onFilter={onFilter}
                 activeFilter={filter}
             />
-            <LoadedTodos/>
+
+            {/* <LoadedTodos/> */}
         </>
     )
 }
