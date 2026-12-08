@@ -3,9 +3,14 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import TodoApp from './components/TodoApp/TodoApp.tsx'
 import { ThemeProvider } from './themeContext.tsx'
+import { TranslateProvider } from './translateContext.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ThemeProvider><TodoApp /></ThemeProvider>
+    <TranslateProvider>
+      <ThemeProvider>
+        <TodoApp />
+      </ThemeProvider>
+    </TranslateProvider>
   </StrictMode>,
 )

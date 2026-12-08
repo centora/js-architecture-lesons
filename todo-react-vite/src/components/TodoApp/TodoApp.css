@@ -10,12 +10,15 @@ body {
   color: #2c2c2c;
 }
 
-#root {
+/* #root {
   display: flex;
   justify-content: center;
   padding: 48px 16px;
-}
+} */
+.wrapper {
 
+  padding: 48px 16px;
+}
 .todo-app {
   width: 100%;
   max-width: 480px;

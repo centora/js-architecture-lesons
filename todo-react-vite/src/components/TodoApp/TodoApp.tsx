@@ -4,6 +4,7 @@ import type { ITodo } from '../TodoItem/ITodoItem';
 import TodoForm from '../TodoForm/TododForm';
 import TodoList from '../TodoList/TodoList';
 import Footer from '../Footer/Footer';
+import Header from '../Header/Header';
 
 import { useTheme } from '../../themeContext';
 
@@ -14,6 +15,7 @@ import LoadedTodos from '../LoadedTodos/LoadedTodos';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 import { useWindowSize } from '../../hooks/useWindowSize';
 import { useDebounce } from '../../hooks/useDebounce';
+import { useTranslate } from '../../translateContext';
 
 type IFilter = ALL | ACTIVE | COMPLETED;
 
@@ -24,6 +26,7 @@ const TodoApp = () => {
     const [searchTerm, setSearchTerm] = useState<string>('');
     const debouncedSearchTerm = useDebounce(searchTerm, 700);
     const {theme} = useTheme();
+    const {todo_list} = useTranslate();
 
 
     const onAddTodo = (text: string) => {
@@ -80,8 +83,11 @@ const TodoApp = () => {
         setSearchTerm(e.target.value);
     }
     return (
-        <>
-            <h2>Todo List {theme}</h2>
+        <div className="wrapper" style={{
+            background: theme === 'light' ? '#f4f1ea' : '#7d7474'
+        }}>
+            <Header />
+            <h2>{todo_list} {theme}</h2>
 
             <div><strong>Width: {width}, Height: {height}</strong></div>
             <TodoForm onAddTodo={onAddTodo} />
@@ -107,7 +113,7 @@ const TodoApp = () => {
             />
 
             {/* <LoadedTodos/> */}
-        </>
+        </div>
     )
 }
 

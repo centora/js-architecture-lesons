@@ -1,3 +1,4 @@
+import { useTranslate } from '../../translateContext';
 import type { ITodo } from './ITodoItem';
 
 interface ITodoItem {
@@ -7,6 +8,7 @@ interface ITodoItem {
 }
 
 const TodoItem = ({todo, onToggleTodo, onDeleteTodo}: ITodoItem) => {
+    const {delete_btn} = useTranslate();
     const handleChange = () => {
         onToggleTodo(todo.id)
     }
@@ -21,7 +23,9 @@ const TodoItem = ({todo, onToggleTodo, onDeleteTodo}: ITodoItem) => {
             />
             <span>{todo.text}</span>
             <button type="button" 
-            onClick={() => onDeleteTodo(todo.id)}>Delete</button>
+            onClick={() => onDeleteTodo(todo.id)}>
+                {delete_btn}
+            </button>
         </li>
     )
 }

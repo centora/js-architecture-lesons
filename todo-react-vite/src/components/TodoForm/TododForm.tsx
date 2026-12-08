@@ -1,10 +1,12 @@
 import { useState } from "react";
+import { useTranslate } from "../../translateContext";
 
 interface ITodoForm {
     onAddTodo: (text:string) => void
 }
 
 const TodoForm = ({onAddTodo}: ITodoForm) => {
+    const {add, todo_input_placeholder} = useTranslate();
     const [inputValue, setInputValue] = useState<string>('');
 
     const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
@@ -24,14 +26,14 @@ const TodoForm = ({onAddTodo}: ITodoForm) => {
             <input 
                 className="todo-input" 
                 type="text" 
-                placeholder="What needs to be done?"
+                placeholder={todo_input_placeholder}
                 onChange={handleChange}
                 value={inputValue}
             />
             <button 
                 type="submit"
                 disabled={!inputValue.trim()}
-                >Add</button>
+                >{add}</button>
         </form>
     )
 }

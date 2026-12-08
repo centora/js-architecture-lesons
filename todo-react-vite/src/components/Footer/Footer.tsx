@@ -1,6 +1,7 @@
 import { ACTIVE, ALL, COMPLETED } from '../../constants';
 import FilterButton from '../FilterButton/FilterButton';
 import { useTheme } from '../../themeContext';
+import { useTranslate } from '../../translateContext';
 
 interface IFooter {
     activeTodosNumber: number;
@@ -10,31 +11,38 @@ interface IFooter {
 
 const Footer = ({activeTodosNumber, onFilter, activeFilter}: IFooter) => {
     const {toggleTheme} = useTheme();
+    const {
+        all, 
+        active, 
+        completed, 
+        change_theme,
+        items_left
+    } = useTranslate();
 
     return(
         <footer className="todo-footer">
             <div>
-                <button onClick={toggleTheme}>Change Theme</button>
+                <button onClick={toggleTheme}>{change_theme}</button>
             </div>
             <div className="todo-count">
-                {activeTodosNumber} items left
+                {activeTodosNumber} {items_left}
             </div>
             <div className="todo-filter">
                 <FilterButton 
                     filter='all'
-                    text='All'
+                    text={all}
                     onFilter={onFilter}
                     isActive={activeFilter === ALL}
                 />
                 <FilterButton 
                     filter='active'
-                    text='Active'
+                    text={active}
                     onFilter={onFilter}
                     isActive={activeFilter === ACTIVE}
                 />
                 <FilterButton 
                     filter='completed'
-                    text='Completed'
+                    text={completed}
                     onFilter={onFilter}
                     isActive={activeFilter === COMPLETED}
                 />
