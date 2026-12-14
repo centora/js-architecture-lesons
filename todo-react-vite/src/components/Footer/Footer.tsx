@@ -11,13 +11,11 @@ interface IFooter {
 
 const Footer = ({activeTodosNumber, onFilter, activeFilter}: IFooter) => {
     const {toggleTheme} = useTheme();
-    const {
-        all, 
+    const {translations: {all, 
         active, 
         completed, 
         change_theme,
-        items_left
-    } = useTranslate();
+        items_left}} = useTranslate();
 
     return(
         <footer className="todo-footer">

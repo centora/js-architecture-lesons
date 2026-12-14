@@ -8,7 +8,7 @@ interface ITodoItem {
 }
 
 const TodoItem = ({todo, onToggleTodo, onDeleteTodo}: ITodoItem) => {
-    const {delete_btn} = useTranslate();
+    const {translations: {delete_btn}} = useTranslate();
     const handleChange = () => {
         onToggleTodo(todo.id)
     }

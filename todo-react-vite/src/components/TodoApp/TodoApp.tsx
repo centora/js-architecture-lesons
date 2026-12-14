@@ -26,7 +26,7 @@ const TodoApp = () => {
     const [searchTerm, setSearchTerm] = useState<string>('');
     const debouncedSearchTerm = useDebounce(searchTerm, 700);
     const {theme} = useTheme();
-    const {todo_list} = useTranslate();
+    const {translations: {todo_list}} = useTranslate();
 
 
     const onAddTodo = (text: string) => {

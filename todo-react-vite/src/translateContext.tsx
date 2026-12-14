@@ -1,10 +1,12 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { en_translations } from './components/translations/en_translations';
 import { uk_translations } from './components/translations/uk_translations';
 const TranslateContext = createContext(null);
 
 export const TranslateProvider = ({children}) => {
-    const [lang, setLang] = useState('en');
+    const [lang, setLang] = useState(() => {
+        return window.localStorage.getItem('appLang') || 'en';
+    });
     const toggleLang = () => {
         setLang(prev => prev === 'en' ? 'uk' : 'en');
     }
@@ -14,8 +16,12 @@ export const TranslateProvider = ({children}) => {
     const value = {
         lang, 
         toggleLang,
-        ...translations
+        translations
     };
+
+    useEffect(() => {
+        window.localStorage.setItem('appLang', lang);
+    }, [lang])
 
 
     return(

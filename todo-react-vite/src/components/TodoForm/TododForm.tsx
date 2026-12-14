@@ -6,7 +6,7 @@ interface ITodoForm {
 }
 
 const TodoForm = ({onAddTodo}: ITodoForm) => {
-    const {add, todo_input_placeholder} = useTranslate();
+    const {translations: {add, todo_input_placeholder}} = useTranslate();
     const [inputValue, setInputValue] = useState<string>('');
 
     const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
